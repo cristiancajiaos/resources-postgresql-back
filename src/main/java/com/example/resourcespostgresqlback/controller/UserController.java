@@ -2,8 +2,10 @@ package com.example.resourcespostgresqlback.controller;
 
 import com.example.resourcespostgresqlback.entity.User;
 import com.example.resourcespostgresqlback.service.UserService;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,6 +22,11 @@ public class UserController {
   @PostMapping()
   public User createUser(@RequestBody User user) {
     return userService.createUser(user);
+  }
+
+  @GetMapping
+  public List<User> getAllUsers() {
+    return userService.getAllUsers();
   }
 
 }
